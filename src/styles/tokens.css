@@ -1,0 +1,20 @@
+:root {
+	--page-0: #101113;
+	--page-1: #181a1d;
+	--surface-0: #1d2024;
+	--surface-1: #24282d;
+	--surface-2: #2b3036;
+	--border-0: #363c43;
+	--border-1: #4b535c;
+	--text-0: #f3f0ea;
+	--text-1: #d8d2c8;
+	--text-2: #9ca3aa;
+	--accent-0: #36c4b5;
+	--accent-1: #ffd166;
+	--good-0: #6bd67c;
+	--warn-0: #ff9f6e;
+	--danger-0: #ff6b7a;
+	--shadow-0: 0 18px 48px rgba(0, 0, 0, 0.32);
+	--title-font: 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+	--body-font: 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
+}

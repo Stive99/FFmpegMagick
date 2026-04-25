@@ -1,0 +1,39 @@
+@media (max-width: 980px) {
+	.summary-strip,
+	.operator-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.side-stack {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 640px) {
+	.window-chrome {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.window-chrome__actions {
+		width: 100%;
+		justify-content: space-between;
+	}
+
+	.panel-heading {
+		flex-direction: column;
+	}
+
+	.segmented-control--wrap {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.segmented-control--three,
+	.field-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.status-bar {
+		flex-direction: column;
+	}
+}

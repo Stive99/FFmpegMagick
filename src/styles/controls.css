@@ -1,0 +1,155 @@
+.toolbar,
+.chip-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.toolbar--stack {
+	display: grid;
+}
+
+.action-button,
+.run-button,
+.segmented-control__option,
+.remove-button {
+	border: 1px solid var(--border-0);
+	border-radius: 7px;
+	background: var(--surface-1);
+	color: var(--text-1);
+	transition:
+		border-color 140ms ease,
+		background-color 140ms ease,
+		color 140ms ease;
+}
+
+.action-button {
+	min-height: 38px;
+	padding: 0 12px;
+}
+
+.action-button:hover,
+.segmented-control__option:hover,
+.remove-button:hover {
+	border-color: var(--border-1);
+	color: var(--text-0);
+}
+
+.action-button--primary,
+.run-button {
+	border-color: rgba(54, 196, 181, 0.64);
+	background: #1d6f69;
+	color: #edfffc;
+	font-weight: 700;
+}
+
+.run-button {
+	width: 100%;
+	min-height: 46px;
+	margin-top: 12px;
+}
+
+.chip,
+.mini-badge,
+.status-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 26px;
+	padding: 0 9px;
+	border: 1px solid var(--border-0);
+	border-radius: 999px;
+	background: #191c20;
+	color: var(--text-2);
+	font-size: 0.78rem;
+	white-space: nowrap;
+}
+
+.chip {
+	border-color: rgba(255, 209, 102, 0.38);
+	color: #ffe4a3;
+}
+
+.mini-badge--accent {
+	border-color: rgba(54, 196, 181, 0.46);
+	color: #a8fff4;
+}
+
+.mini-badge--danger {
+	border-color: rgba(255, 107, 122, 0.58);
+	color: #ffd6da;
+}
+
+.status-pill--good {
+	border-color: rgba(107, 214, 124, 0.52);
+	color: #c8f8ce;
+}
+
+.status-pill--warn {
+	border-color: rgba(255, 159, 110, 0.58);
+	color: #ffd5c0;
+}
+
+.field-group {
+	display: grid;
+	gap: 6px;
+	margin-bottom: 10px;
+}
+
+.field-group span {
+	color: var(--text-2);
+	font-size: 0.82rem;
+}
+
+.field-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.field-group input,
+.field-group select {
+	width: 100%;
+	height: 38px;
+	padding: 0 10px;
+	border: 1px solid var(--border-0);
+	border-radius: 7px;
+	background: #15171a;
+	color: var(--text-0);
+}
+
+.segmented-control {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.segmented-control--wrap {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.segmented-control--three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.segmented-control__option {
+	min-height: 36px;
+	padding: 0 8px;
+	font-size: 0.86rem;
+}
+
+.segmented-control__option--active {
+	border-color: rgba(255, 209, 102, 0.56);
+	background: rgba(255, 209, 102, 0.13);
+	color: #ffe4a3;
+}
+
+.remove-button {
+	display: inline-grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	flex: 0 0 auto;
+}
