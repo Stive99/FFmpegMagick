@@ -1,0 +1,99 @@
+<Page x:Class="FFmpegMagick.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:pages="clr-namespace:FFmpegMagick.ViewModels.Pages"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance pages:SettingsViewModel}"
+      Title="Настройки">
+
+    <ScrollViewer Margin="16" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="800" HorizontalAlignment="Left">
+            <ui:TextBlock Text="Настройки и утилиты" FontTypography="Title" Margin="0,0,0,16" />
+
+            <!-- Статус операций -->
+            <ui:Card Margin="0,0,0,16" Padding="12,10">
+                <DockPanel>
+                    <ui:SymbolIcon Symbol="Info24" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                    <ui:TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" />
+                </DockPanel>
+            </ui:Card>
+
+            <!-- Карточка загрузки ImageMagick / FFmpeg CLI -->
+            <ui:CardExpander Header="Вспомогательные утилиты (CLI)" 
+                             Icon="{ui:SymbolIcon ArrowDownload24}"
+                             IsExpanded="True"
+                             Margin="0,0,0,16">
+                <StackPanel>
+                    <ui:TextBlock Text="Для работы программы требуется ImageMagick. Вы можете автоматически загрузить портативную сборку и распаковать её в системный каталог Windows." 
+                                  TextWrapping="Wrap"
+                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Margin="0,0,0,12" />
+
+                    <ProgressBar Value="{Binding DownloadProgress}" 
+                                 Height="4" 
+                                 Margin="0,0,0,8" />
+
+                    <DockPanel LastChildFill="False">
+                        <ui:Button Appearance="Primary"
+                                   Content="Скачать и установить ImageMagick"
+                                   Icon="{ui:SymbolIcon ArrowDownload24}"
+                                   Command="{Binding DownloadCliCommand}"
+                                   DockPanel.Dock="Left" />
+                    </DockPanel>
+                </StackPanel>
+            </ui:CardExpander>
+
+            <!-- Карточка контекстного меню Проводника -->
+            <ui:Card Margin="0,0,0,16">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,24,0">
+                        <ui:SymbolIcon Symbol="AppGeneric24" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <StackPanel VerticalAlignment="Center">
+                            <ui:TextBlock Text="Контекстное меню Windows" FontTypography="BodyStrong" />
+                            <ui:TextBlock Text="Интеграция пункта быстрой обработки изображений в меню Проводника" 
+                                          FontTypography="Caption" 
+                                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <ui:Button Appearance="Secondary"
+                               Content="Добавить в контекстное меню"
+                               Icon="{ui:SymbolIcon AppGeneric24}"
+                               Command="{Binding ApplyContextMenuCommand}"
+                               DockPanel.Dock="Right" />
+                </DockPanel>
+            </ui:Card>
+
+            <!-- Карточка состояния системы и UAC -->
+            <ui:Card Margin="0,0,0,16">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <ui:SymbolIcon Symbol="Shield24" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <ui:TextBlock Text="Параметры безопасности Windows" FontTypography="BodyStrong" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <DockPanel>
+                        <ui:TextBlock Text="Статус UAC:" Width="120" />
+                        <ui:TextBlock Text="{Binding UacLevelDescription}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                    </DockPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- Карточка обновлений -->
+            <ui:Card>
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,24,0">
+                        <ui:SymbolIcon Symbol="ArrowSync24" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <ui:TextBlock Text="Обновление программы" FontTypography="BodyStrong" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <ui:Button Appearance="Secondary"
+                               Content="Проверить обновления"
+                               Icon="{ui:SymbolIcon ArrowSync24}"
+                               Command="{Binding CheckUpdatesCommand}"
+                               DockPanel.Dock="Right" />
+                </DockPanel>
+            </ui:Card>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
